@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 arrows: false,
                 pagination: false,
                 autoScroll: {
-                        speed: 1,
+                        speed: 0.01,
                         pauseOnHover: true,
                 },
         });

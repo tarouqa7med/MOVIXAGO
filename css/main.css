@@ -450,7 +450,6 @@ header .carousel img {
   animation: afterr 14s ease-in-out -4s infinite alternate-reverse;
 }
 .splideSection .splide {
-  background-color: rgba(0, 0, 0, 0.5019607843);
   backdrop-filter: blur(30px);
   position: relative;
 }
@@ -471,36 +470,95 @@ header .carousel img {
 }
 .splideSection .splide .splide__track ul li {
   width: 250px !important;
-  transition-duration: 500ms;
-}
-.splideSection .splide .splide__track ul li .item {
-  transition-duration: 500ms;
-}
-.splideSection .splide .splide__track ul li .item img {
   aspect-ratio: 3/4;
-  transition-duration: 500ms;
+  perspective: 650px;
 }
-.splideSection .splide .splide__track ul li .item .frame {
+.splideSection .splide .splide__track ul li .card {
+  position: relative;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1254901961), #000000 95%);
+  transform-style: preserve-3d;
+}
+.splideSection .splide .splide__track ul li .card .front,
+.splideSection .splide .splide__track ul li .card .back {
   position: absolute;
   top: 0;
   left: 0;
-  opacity: 0;
-  transition-duration: 500ms;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  transition: transform 0.8s ease, z-index 0s 0.25s;
 }
-.splideSection .splide .splide__track ul li .item .frame button {
+.splideSection .splide .splide__track ul li .card .front {
+  transform: rotateY(0deg) rotateX(0deg);
+  z-index: 2;
+}
+.splideSection .splide .splide__track ul li .card .front img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.splideSection .splide .splide__track ul li .card .back {
+  transform: rotateY(-180deg) rotateX(-90deg);
+  transform-style: preserve-3d;
+  z-index: 1;
+}
+.splideSection .splide .splide__track ul li .card .back img {
+  transform: rotate(180deg);
+  filter: blur(20px) brightness(0.5);
+  backface-visibility: hidden;
+}
+.splideSection .splide .splide__track ul li .card .back .btn-glow {
   position: absolute;
   bottom: 20px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateZ(1px);
+  backface-visibility: hidden;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(45deg, #ff0080, #7928ca);
+  border: none;
+  border-radius: 50px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 0 15px rgba(255, 0, 128, 0.6);
 }
-.splideSection .splide .splide__track ul li:hover .item {
-  transform: rotateX(180deg) rotateY(180deg);
+.splideSection .splide .splide__track ul li .card .back .btn-glow::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 20%, transparent 60%);
+  transform: rotate(25deg);
+  animation: shine 1s infinite linear;
 }
-.splideSection .splide .splide__track ul li:hover .item img {
-  filter: hue-rotate();
+.splideSection .splide .splide__track ul li .card .back .btn-glow:hover {
+  transform: translateX(-50%) translateZ(1px) scale(1.05);
+  box-shadow: 0 0 25px rgba(121, 40, 202, 0.9);
+}
+.splideSection .splide .splide__track ul li .card .back .btn-glow:active {
+  transform: translateX(-50%) translateZ(1px) scale(0.95);
+}
+@keyframes shine {
+  from {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  to {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+.splideSection .splide .splide__track ul li:hover .card .front {
+  transform: rotateY(180deg) rotateX(90deg);
+  z-index: 1;
+}
+.splideSection .splide .splide__track ul li:hover .card .back {
+  transform: rotateY(0deg) rotateX(0deg);
+  z-index: 2;
 }
 .splideSection .splide:active {
   cursor: grabbing;
