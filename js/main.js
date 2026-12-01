@@ -1,14 +1,9 @@
 
-let loadingPage = document.querySelector(".loadingPage");
-window.addEventListener("load", function () {
-        setTimeout(function () {
-                loadingPage.classList.remove("show");
-        }, 1501);
-        setTimeout(function () {
-                loadingPage.classList.remove("active");
-        }, 2001);
+window.addEventListener("DOMContentLoaded", function () {
+        setTimeout(() => {
+                document.body.classList.remove("no-scrolled")
+        }, 2500);
 })
-
 
 // Toast.fire({
 //         icon: "success",

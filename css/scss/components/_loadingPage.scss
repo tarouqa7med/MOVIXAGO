@@ -1,22 +1,339 @@
 
-.loadingPage {
+@use "./../abstracts/variables" as *;
+
+.curtain-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        overflow: hidden;
+        pointer-events: all;
+        user-select: none;
+
+        &.is-finished {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: opacity 0.25s ease;
+        }
+}
+
+.curtain-rod {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
+        height: 3px;
+        background: linear-gradient(180deg, #f8fafc 0%, $rod-color 55%, #64748b 100%);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        z-index: 4;
+        transition: transform $curtain-exit-duration cubic-bezier(0.7, 0, 0.84, 0),
+                opacity $curtain-exit-duration ease;
+
+        .curtain-loader.is-curtain-exiting &,
+        .curtain-loader.is-person-exiting & {
+                transform: translateX(110%);
+                opacity: 0;
+        }
+}
+
+.curtain-fabric {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
         height: 100vh;
-        display: none;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-        background-color: rgb(5 10 24 / var(--tw-bg-opacity, 1));
-        transition-duration: 500ms;
-        opacity: 0;
-        z-index: 9999;
-}
-.loadingPage.show {
-        opacity: 1;
-}
-.loadingPage.active {
         display: flex;
+        transform-origin: right center;
+        z-index: 2;
+        box-shadow: -12px 0 35px rgba(0, 0, 0, 0.6);
+        will-change: transform, opacity;
+
+        .curtain-pleat {
+                flex: 1;
+                height: 100%;
+                position: relative;
+                background: linear-gradient(90deg,
+                                $curtain-dark 0%,
+                                $curtain-mid 28%,
+                                $curtain-highlight 50%,
+                                $curtain-mid 72%,
+                                $curtain-dark 100%);
+
+                &::after {
+                        content: "";
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(90deg, rgba(0, 0, 0, 0.65), transparent 50%, rgba(0, 0, 0, 0.65));
+                        opacity: 0.15;
+                }
+        }
+
+        .curtain-loader.is-pulling & {
+                animation: curtainGatherRight $pull-duration cubic-bezier(0.35, 0.05, 0.55, 0.95) forwards;
+
+                .curtain-pleat::after {
+                        animation: pleatFoldShadow $pull-duration ease forwards;
+                }
+        }
+
+        .curtain-loader.is-curtain-exiting &,
+        .curtain-loader.is-person-exiting & {
+                transform: translateX(120%) scaleX(0.11);
+                opacity: 0;
+                transition: transform $curtain-exit-duration cubic-bezier(0.7, 0, 0.84, 0),
+                        opacity $curtain-exit-duration ease;
+        }
+}
+
+.rope-horizontal {
+        position: absolute;
+        top: 20px;
+        right: 68px;
+        width: calc(100% - 68px);
+        height: 4px;
+        background: repeating-linear-gradient(90deg,
+                        $rope-main 0px,
+                        $rope-main 8px,
+                        $rope-shadow 8px,
+                        $rope-shadow 12px);
+        transform-origin: right center;
+        z-index: 3;
+
+        .curtain-loader.is-pulling & {
+                animation: ropeHorizontalShrink $pull-duration cubic-bezier(0.35, 0.05, 0.55, 0.95) forwards;
+        }
+
+        .curtain-loader.is-curtain-exiting &,
+        .curtain-loader.is-person-exiting & {
+                opacity: 0;
+                transition: opacity 0.25s ease;
+        }
+}
+
+.right-rig {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 180px;
+        height: 100vh;
+        z-index: 5;
+        pointer-events: none;
+}
+
+.pulley-wheel {
+        position: absolute;
+        top: 10px;
+        right: 56px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #334155;
+        border: 3px solid #94a3b8;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .pulley-spoke {
+                width: 100%;
+                height: 2px;
+                background: #cbd5e1;
+        }
+
+        .curtain-loader.is-pulling & {
+                animation: pulleySpin 0.45s linear infinite;
+        }
+
+        .curtain-loader.is-curtain-exiting &,
+        .curtain-loader.is-person-exiting & {
+                transform: translateX(140px);
+                opacity: 0;
+                transition: transform $curtain-exit-duration ease, opacity $curtain-exit-duration ease;
+        }
+}
+
+.rope-vertical {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 180px;
+        height: 100%;
+
+        .rope-base {
+                stroke: $rope-shadow;
+                stroke-width: 4.5;
+                stroke-linecap: round;
+        }
+
+        .rope-braid {
+                stroke: $rope-main;
+                stroke-width: 4.5;
+                stroke-dasharray: 10 6;
+                stroke-linecap: round;
+        }
+
+        .curtain-loader.is-pulling & .rope-braid {
+                animation: ropePullDown 0.35s linear infinite;
+        }
+
+        .curtain-loader.is-curtain-exiting &,
+        .curtain-loader.is-person-exiting & {
+                transform: translateX(140px);
+                opacity: 0;
+                transition: transform $curtain-exit-duration ease, opacity $curtain-exit-duration ease;
+        }
+}
+
+.curtain-puller {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 180px;
+        height: 260px;
+        transform-origin: bottom center;
+        will-change: transform, opacity;
+
+        .curtain-loader.is-pulling & {
+                .arm-front {
+                        animation: pullArmFront 0.55s ease-in-out infinite;
+                }
+
+                .arm-back {
+                        animation: pullArmBack 0.55s ease-in-out infinite;
+                }
+
+                .puller-body {
+                        animation: bodyTug 0.55s ease-in-out infinite;
+                }
+        }
+
+        .curtain-loader.is-person-exiting & {
+                transform: translateY(115%);
+                opacity: 0;
+                transition: transform $person-exit-duration cubic-bezier(0.55, 0.06, 0.68, 0.19),
+                        opacity $person-exit-duration ease;
+        }
+}
+
+@keyframes curtainGatherRight {
+        0% {
+                transform: scaleX(1);
+        }
+
+        25% {
+                transform: scaleX(0.76);
+        }
+
+        50% {
+                transform: scaleX(0.50);
+        }
+
+        75% {
+                transform: scaleX(0.26);
+        }
+
+        100% {
+                transform: scaleX(0.11);
+        }
+}
+
+@keyframes pleatFoldShadow {
+        0% {
+                opacity: 0.15;
+        }
+
+        100% {
+                opacity: 0.85;
+        }
+}
+
+@keyframes ropeHorizontalShrink {
+        0% {
+                transform: scaleX(1);
+        }
+
+        25% {
+                transform: scaleX(0.75);
+        }
+
+        50% {
+                transform: scaleX(0.48);
+        }
+
+        75% {
+                transform: scaleX(0.22);
+        }
+
+        100% {
+                transform: scaleX(0.04);
+        }
+}
+
+@keyframes pulleySpin {
+        from {
+                transform: rotate(0deg);
+        }
+
+        to {
+                transform: rotate(360deg);
+        }
+}
+
+@keyframes ropePullDown {
+        from {
+                stroke-dashoffset: 0;
+        }
+
+        to {
+                stroke-dashoffset: -32;
+        }
+
+}
+
+@keyframes pullArmFront {
+        0% {
+                transform: translateY(-24px);
+        }
+
+        50% {
+                transform: translateY(20px);
+        }
+
+        100% {
+                transform: translateY(-24px);
+        }
+}
+
+@keyframes pullArmBack {
+        0% {
+                transform: translateY(20px);
+        }
+
+        50% {
+                transform: translateY(-24px);
+        }
+
+        100% {
+                transform: translateY(20px);
+        }
+}
+
+@keyframes bodyTug {
+
+        0%,
+        100% {
+                transform: rotate(0deg) translateX(0);
+        }
+
+        25%,
+        75% {
+                transform: rotate(3.5deg) translateX(2px);
+        }
+}
+
+@media (max-width: 576px) {
+        .curtain-puller {
+                transform: scale(0.82);
+                transform-origin: bottom right;
+        }
 }
