@@ -286,20 +286,28 @@ nav {
   top: 0;
   left: 0;
   width: 100%;
+  height: 70px;
   z-index: 999;
-  background-color: red;
+  backdrop-filter: blur(20px);
 }
 
 header {
   position: relative;
-  height: 100vh;
 }
 header .carousel {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+}
+header .carousel .carousel-indicators button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50% 30%;
+  background-color: red;
+}
+header .carousel img {
+  aspect-ratio: 16/6.99;
+  filter: brightness(0.5);
 }
 
 .splideSection {
