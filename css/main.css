@@ -4,7 +4,6 @@
 
 body {
   overflow-x: hidden !important;
-  perspective: 750px;
 }
 
 body::-webkit-scrollbar {
