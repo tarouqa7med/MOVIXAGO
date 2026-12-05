@@ -17,7 +17,17 @@ async function openFilmDetails(film_id) {
                 directors = data.directors,
                 voiceCast = data.voiceCast;
 
-        splideModalContainer.innerHTML = `
+        document.body.classList.add("no-scrolled");
+
+        splideModal.classList.add("active");
+        setTimeout(() => {
+                splideModal.classList.add("show");
+        }, 1);
+        setTimeout(() => {
+                splideModalContainer.classList.add("show");
+        }, 501);
+        setTimeout(() => {
+                splideModalContainer.innerHTML = `
                 <i class="fa-solid fa-close text-black bg-white bg-opacity-50 d-flex justify-content-center align-items-center rounded-circle" onclick="closeFilmDetails()"></i>
                 <div class="row bigRow">
                         <div class="image col-lg-4 pt-4 pt-lg-0">
@@ -100,16 +110,7 @@ async function openFilmDetails(film_id) {
                         </div>
                 </div>
         `
-
-        document.body.classList.add("no-scrolled");
-
-        splideModal.classList.add("active");
-        setTimeout(() => {
-                splideModal.classList.add("show");
-        }, 1);
-        setTimeout(() => {
-                splideModalContainer.classList.add("show");
-        }, 501);
+        }, 2000);
 }
 
 function closeFilmDetails() {
