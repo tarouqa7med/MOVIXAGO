@@ -10,7 +10,7 @@
 
                 for (let film of filmsArr) {
                         slidesHTML += `
-                                <li class="splide__slide">
+                                <li class="splide__slide" data-film-index="${film.id}">
                                         <div class="card rounded-4 overflow-hidden bg-transparent">
                                                 <div class="front rounded-4 overflow-hidden">
                                                         <img src="./assests/images/portrait/${film.image}" class="img-fluid w-100 h-100" alt="${film.title}">
