@@ -22,7 +22,7 @@ async function openFilmDetails(film_id) {
         splideModal.classList.add("active");
         setTimeout(() => {
                 splideModal.classList.add("show");
-        }, 1);
+        }, 20);
         setTimeout(() => {
                 splideModalContainer.classList.add("show");
         }, 501);
