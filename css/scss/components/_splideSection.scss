@@ -55,7 +55,7 @@
 
                         ul {
                                 li {
-                                        width: 250px !important;
+                                        width: 300px !important;
                                         aspect-ratio: 3/4;
                                         perspective: 650px;
 
@@ -103,50 +103,60 @@
                                                                 backface-visibility: hidden;
                                                         }
 
-                                                        .btn-glow {
+                                                        .details {
                                                                 position: absolute;
-                                                                bottom: 20px;
-                                                                left: 50%;
-                                                                transform: translateX(-50%) translateZ(1px);
-                                                                backface-visibility: hidden;
-                                                                width: 85%;
-                                                                background: linear-gradient(45deg, #ff0080, #7928ca);
-                                                                border-radius: 50px;
-                                                                font-size: 15px;
-                                                                transition: all 0.2s ease-in-out;
-                                                                box-shadow: 0 0 15px rgba(255, 0, 128, 0.6);
+                                                                bottom: 0;
+                                                                left: 0;
 
-                                                                &::before {
-                                                                        content: "";
-                                                                        position: absolute;
-                                                                        top: -50%;
-                                                                        left: -50%;
-                                                                        width: 200%;
-                                                                        height: 200%;
-                                                                        background: radial-gradient(circle,
-                                                                                        rgba(255, 255, 255, 0.4) 20%,
-                                                                                        transparent 60%);
-                                                                        transform: rotate(25deg);
-                                                                        animation: shine 1s infinite linear;
+                                                                .filmYear {
+                                                                        color: #74d6ad;
                                                                 }
-
-                                                                &:hover {
-                                                                        transform: translateX(-50%) translateZ(1px) scale(1.05);
-                                                                        box-shadow: 0 0 25px rgba(121, 40, 202, 0.9);
+                                                                .filmName {
+                                                                        margin-bottom: 30px;
                                                                 }
+                                                                .btn-glow {
+                                                                        position: relative;
+                                                                        bottom: 20px;
+                                                                        left: 50%;
+                                                                        transform: translateX(-50%) translateZ(1px);
+                                                                        backface-visibility: hidden;
+                                                                        width: 100%;
+                                                                        background: linear-gradient(45deg, #ff0080, #7928ca);
+                                                                        border-radius: 50px;
+                                                                        font-size: 15px;
+                                                                        transition: all 0.2s ease-in-out;
+                                                                        box-shadow: 0 0 15px rgba(255, 0, 128, 0.6);
 
-                                                                &:active {
-                                                                        transform: translateX(-50%) translateZ(1px) scale(0.95);
-                                                                }
-                                                        }
+                                                                        .fa-arrow-right {
+                                                                                transition-duration: 200ms;
+                                                                        }
 
-                                                        @keyframes shine {
-                                                                from {
-                                                                        transform: translateX(-100%) rotate(25deg);
-                                                                }
+                                                                        &::before {
+                                                                                content: "";
+                                                                                position: absolute;
+                                                                                top: -50%;
+                                                                                left: -50%;
+                                                                                width: 200%;
+                                                                                height: 200%;
+                                                                                background: radial-gradient(circle,
+                                                                                                rgba(255, 255, 255, 0.4) 20%,
+                                                                                                transparent 60%);
+                                                                                transform: rotate(25deg);
+                                                                                animation: shine 1s infinite linear;
+                                                                        }
 
-                                                                to {
-                                                                        transform: translateX(100%) rotate(25deg);
+                                                                        &:hover {
+                                                                                transform: translateX(-50%) translateZ(1px) scale(1.05);
+                                                                                box-shadow: 0 0 25px rgba(121, 40, 202, 0.9);
+
+                                                                                .fa-arrow-right {
+                                                                                        margin-left: 5px;
+                                                                                }
+                                                                        }
+
+                                                                        &:active {
+                                                                                transform: translateX(-50%) translateZ(1px) scale(0.95);
+                                                                        }
                                                                 }
                                                         }
                                                 }
@@ -173,5 +183,17 @@
                         cursor: grabbing;
                 }
 
+        }
+}
+
+// KeyFrames
+
+@keyframes shine {
+        from {
+                transform: translateX(-100%) rotate(25deg);
+        }
+
+        to {
+                transform: translateX(100%) rotate(25deg);
         }
 }

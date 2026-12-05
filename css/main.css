@@ -564,7 +564,7 @@ header .carousel img {
   cursor: grab;
 }
 .splideSection .splide .splide__track ul li {
-  width: 250px !important;
+  width: 300px !important;
   aspect-ratio: 3/4;
   perspective: 650px;
 }
@@ -608,20 +608,34 @@ header .carousel img {
   filter: blur(20px) brightness(0.5);
   backface-visibility: hidden;
 }
-.splideSection .splide .splide__track ul li .card .back .btn-glow {
+.splideSection .splide .splide__track ul li .card .back .details {
   position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.splideSection .splide .splide__track ul li .card .back .details .filmYear {
+  color: #74d6ad;
+}
+.splideSection .splide .splide__track ul li .card .back .details .filmName {
+  margin-bottom: 30px;
+}
+.splideSection .splide .splide__track ul li .card .back .details .btn-glow {
+  position: relative;
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%) translateZ(1px);
   backface-visibility: hidden;
-  width: 85%;
+  width: 100%;
   background: linear-gradient(45deg, #ff0080, #7928ca);
   border-radius: 50px;
   font-size: 15px;
   transition: all 0.2s ease-in-out;
   box-shadow: 0 0 15px rgba(255, 0, 128, 0.6);
 }
-.splideSection .splide .splide__track ul li .card .back .btn-glow::before {
+.splideSection .splide .splide__track ul li .card .back .details .btn-glow .fa-arrow-right {
+  transition-duration: 200ms;
+}
+.splideSection .splide .splide__track ul li .card .back .details .btn-glow::before {
   content: "";
   position: absolute;
   top: -50%;
@@ -632,20 +646,15 @@ header .carousel img {
   transform: rotate(25deg);
   animation: shine 1s infinite linear;
 }
-.splideSection .splide .splide__track ul li .card .back .btn-glow:hover {
+.splideSection .splide .splide__track ul li .card .back .details .btn-glow:hover {
   transform: translateX(-50%) translateZ(1px) scale(1.05);
   box-shadow: 0 0 25px rgba(121, 40, 202, 0.9);
 }
-.splideSection .splide .splide__track ul li .card .back .btn-glow:active {
-  transform: translateX(-50%) translateZ(1px) scale(0.95);
+.splideSection .splide .splide__track ul li .card .back .details .btn-glow:hover .fa-arrow-right {
+  margin-left: 5px;
 }
-@keyframes shine {
-  from {
-    transform: translateX(-100%) rotate(25deg);
-  }
-  to {
-    transform: translateX(100%) rotate(25deg);
-  }
+.splideSection .splide .splide__track ul li .card .back .details .btn-glow:active {
+  transform: translateX(-50%) translateZ(1px) scale(0.95);
 }
 .splideSection .splide .splide__track ul li:hover .card .front {
   transform: rotateY(180deg) rotateX(90deg);
@@ -657,6 +666,105 @@ header .carousel img {
 }
 .splideSection .splide:active {
   cursor: grabbing;
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  to {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+.splideModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5019607843);
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition-duration: 500ms;
+}
+.splideModal.active {
+  display: flex;
+}
+.splideModal.show {
+  opacity: 1;
+}
+.splideModal .container {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  height: 90%;
+  background-color: #0c1a2c;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.5019607843);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5019607843);
+  overflow: auto;
+  display: none;
+  opacity: 0;
+}
+.splideModal .container.active {
+  display: block;
+}
+.splideModal .container.show {
+  opacity: 1;
+}
+.splideModal .container::-webkit-scrollbar {
+  width: 0;
+}
+.splideModal .container .fa-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+.splideModal .container .fa-close:hover {
+  background-color: rgba(255, 255, 255, 0.6666666667) !important;
+}
+.splideModal .container .bigRow {
+  position: relative;
+  z-index: 1;
+}
+.splideModal .container .bigRow .image .item {
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+.splideModal .container .bigRow .col-lg-8 .item .head p {
+  color: rgba(255, 255, 255, 0.7333333333);
+}
+.splideModal .container .bigRow .col-lg-8 .item .row.row1 .col-lg-6 {
+  padding: 0 6px;
+}
+.splideModal .container .bigRow .col-lg-8 .item .row.row1 .col-lg-6 .item {
+  border: 1px solid rgba(255, 255, 255, 0.1882352941);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.splideModal .container .bigRow .col-lg-8 .item .row.row1 .col-lg-6 .item div {
+  color: #74d6ad;
+  font-size: 12px;
+}
+.splideModal .container .bigRow .col-lg-8 .item .row.row2 .col-12 {
+  padding: 0 6px;
+}
+.splideModal .container .bigRow .col-lg-8 .item .row.row2 .col-12 .item {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1882352941);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.splideModal .container .bigRow .col-lg-8 .item .row.row2 .col-12 .item div {
+  color: #74d6ad;
+  font-size: 12px;
 }
 
 /*# sourceMappingURL=main.css.map */
