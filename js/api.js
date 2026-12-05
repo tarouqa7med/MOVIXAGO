@@ -1,15 +1,15 @@
 
 (async function () {
 
-        try {
-                let response = await fetch("https://tarouqa7med.github.io/MOVIXAGO/js/dreamworks_movies.json"),
-                        filmsArr = await response.json();
+        
+        let response = await fetch("https://tarouqa7med.github.io/MOVIXAGO/js/dreamworks_movies.json"),
+                filmsArr = await response.json();
+        
+        let slidesHTML = "";
+        let id = 1;
 
-                let slidesHTML = "";
-                let id = 1;
-
-                for (let film of filmsArr) {
-                        slidesHTML += `
+        for (let film of filmsArr) {
+                slidesHTML += `
                                 <li class="splide__slide" data-film-index="${film.id}">
                                         <div class="card rounded-4 overflow-hidden bg-transparent">
                                                 <div class="front rounded-4 overflow-hidden">
@@ -26,20 +26,16 @@
                                         </div>
                                 </li>
                         `;
-                }
-
-                $(".splide__list").html(slidesHTML);
-
-                new Splide(".splide", {
-                        type: "loop",
-                        perPage: 1,
-                        gap: "1.5rem",
-                        autoScroll: {
-                                speed: 1,
-                        },
-                }).mount(window.splide.Extensions);
-
-        } catch (error) {
-                console.error("Error: ", error);
         }
+
+        $(".splide__list").html(slidesHTML);
+
+        new Splide(".splide", {
+                type: "loop",
+                perPage: 1,
+                gap: "1.5rem",
+                autoScroll: {
+                        speed: 1,
+                },
+        }).mount(window.splide.Extensions);
 })();

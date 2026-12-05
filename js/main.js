@@ -1,13 +1,107 @@
 
 window.addEventListener("DOMContentLoaded", function () {
         setTimeout(() => {
-                document.body.classList.remove("no-scrolled")
+                document.body.classList.remove("no-scrolled");
         }, 2500);
 })
 
-function openFilmDetails(film_id) {
+async function getData(film_id) {
+        let response = await fetch("https://tarouqa7med.github.io/MOVIXAGO/js/dreamworks_movies.json"),
+                arr = await response.json();
+        return arr[film_id];
+}
 
-        prepareFilmModal(film_id);
+async function openFilmDetails(film_id) {
+
+        const data = await getData(film_id),
+                directors = data.directors,
+                voiceCast = data.voiceCast;
+
+        splideModalContainer.innerHTML = `
+                <i class="fa-solid fa-close text-black bg-white bg-opacity-50 d-flex justify-content-center align-items-center rounded-circle" onclick="closeFilmDetails()"></i>
+                <div class="row bigRow">
+                        <div class="image col-lg-4 pt-4 pt-lg-0">
+                                <div class="item m-auto mb-4">
+                                        <img class="img-fluid rounded-4" src="./assests/images/portrait/${data.image}" alt="">
+                                </div>
+                        </div>
+                        <div class="col-lg-8">
+                                <div class="item m-auto">
+                                        <div class="head mb-5">
+                                                <h6 class="h6 fw-normal">MOVIXA FEATURED FILM</h6>
+                                                <h1 class="fw-bolder">${data.title}</h1>
+                                                <p>${data.synopsis}</p>
+                                        </div>
+                                        <div class="row row1">
+                                                <div class="col-lg-6 mb-3">
+                                                        <div class="item px-4 py-2">
+                                                                <div
+                                                                        class="d-flex justify-content-start align-items-center gap-2 mb-3 pt-2">
+                                                                        <i class="fa-solid fa-calendar-days"></i>
+                                                                        <span>RELEASE DATE</span>
+                                                                </div>
+                                                                <h6>${data.releaseYear}</h6>
+                                                        </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                        <div class="item px-4 py-2">
+                                                                <div
+                                                                        class="d-flex justify-content-start align-items-center gap-2 mb-3 pt-2">
+                                                                        <i class="fa-solid fa-clock"></i>
+                                                                        <span>RUNTIME</span>
+                                                                </div>
+                                                                <h6>${data.durationMinutes} minute</h6>
+                                                        </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                        <div class="item px-4 py-2">
+                                                                <div
+                                                                        class="d-flex justify-content-start align-items-center gap-2 mb-3 pt-2">
+                                                                        <i class="fa-solid fa-ticket"></i>
+                                                                        <span>BOX OFFICE</span>
+                                                                </div>
+                                                                <h6>${data.boxOfficeRevenue}</h6>
+                                                        </div>
+                                                </div>
+                                                <div class="col-lg-6 mb-3">
+                                                        <div class="item px-4 py-2">
+                                                                <div
+                                                                        class="d-flex justify-content-start align-items-center gap-2 mb-3 pt-2">
+                                                                        <i class="fa-solid fa-star"></i>
+                                                                        <span>AUDIENCE RATING </span>
+                                                                </div>
+                                                                <h6>${data.ratingOutOf10}/10</h6>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                        <div class="row row2">
+                                                <div class="col-12 mb-3">
+                                                        <div class="item px-4 py-2">
+                                                                <div
+                                                                        class="d-flex justify-content-start align-items-center gap-2 mb-3 pt-2">
+                                                                        <i class="fa-solid fa-clapperboard"></i>
+                                                                        <span>DIRECTOR</span>
+                                                                </div>
+                                                                <h6>${directors.join(", ")}</h6>
+                                                        </div>
+                                                </div>
+                                                <div class="col-12">
+                                                        <div class="item px-4 py-2">
+                                                                <div
+                                                                        class="d-flex justify-content-start align-items-center gap-2 mb-3 pt-2">
+                                                                        <i class="fa-solid fa-microphone-lines"></i>
+                                                                        <span>VOICE CAST</span>
+                                                                </div>
+                                                                <h6>${voiceCast.join(", ")}</h6>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+        `
+
+        document.body.classList.add("no-scrolled");
 
         splideModal.classList.add("active");
         setTimeout(() => {
@@ -16,25 +110,20 @@ function openFilmDetails(film_id) {
         setTimeout(() => {
                 splideModalContainer.classList.add("show");
         }, 501);
-
-
 }
 
 function closeFilmDetails() {
+
+        splideModalContainer.innerHTML = "";
+
         splideModalContainer.classList.remove("show");
         setTimeout(() => {
                 splideModal.classList.remove("show");
+                document.body.classList.remove("no-scrolled");
         }, 1001);
         setTimeout(() => {
                 splideModal.classList.remove("active");
         }, 1501);
-}
-
-function prepareFilmModal(film_id) {
-        let filmId = document.querySelector(`li[data-film-index="${film_id}"]`);
-
-        console.log(filmId);
-        
 }
 
 // Toast.fire({
