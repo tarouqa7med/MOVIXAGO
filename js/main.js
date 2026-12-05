@@ -7,6 +7,8 @@ window.addEventListener("DOMContentLoaded", function () {
 
 function openFilmDetails(film_id) {
 
+        prepareFilmModal(film_id);
+
         splideModal.classList.add("active");
         setTimeout(() => {
                 splideModal.classList.add("show");
@@ -15,7 +17,7 @@ function openFilmDetails(film_id) {
                 splideModalContainer.classList.add("show");
         }, 501);
 
-        
+
 }
 
 function closeFilmDetails() {
@@ -26,6 +28,13 @@ function closeFilmDetails() {
         setTimeout(() => {
                 splideModal.classList.remove("active");
         }, 1501);
+}
+
+function prepareFilmModal(film_id) {
+        let filmId = document.querySelector(`li[data-film-index="${film_id}"]`);
+
+        console.log(filmId);
+        
 }
 
 // Toast.fire({
