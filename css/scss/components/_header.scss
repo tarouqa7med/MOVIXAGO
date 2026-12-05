@@ -32,60 +32,60 @@ header {
                                         background-image: url("./../../assests/images/landscape/2.png");
                                 }
                                 &:nth-child(3) {
-                                        background-image: url("./../../assests/images/landscape/3.png");
+                                        background-image: url("./../assests/images/landscape/3.png");
                                 }
                                 &:nth-child(4) {
-                                        background-image: url("./../../assests/images/landscape/4.png");
+                                        background-image: url("./../assests/images/landscape/4.png");
                                 }
                                 &:nth-child(5) {
-                                        background-image: url("./../../assests/images/landscape/5.png");
+                                        background-image: url("./../assests/images/landscape/5.png");
                                 }
                                 &:nth-child(6) {
-                                        background-image: url("./../../assests/images/landscape/6.png");
+                                        background-image: url("./../assests/images/landscape/6.png");
                                 }
                                 &:nth-child(7) {
-                                        background-image: url("./../../assests/images/landscape/7.png");
+                                        background-image: url("./../assests/images/landscape/7.png");
                                 }
                                 &:nth-child(8) {
-                                        background-image: url("./../../assests/images/landscape/8.png");
+                                        background-image: url("./../assests/images/landscape/8.png");
                                 }
                                 &:nth-child(9) {
-                                        background-image: url("./../../assests/images/landscape/9.png");
+                                        background-image: url("./../assests/images/landscape/9.png");
                                 }
                                 &:nth-child(10) {
-                                        background-image: url("./../../assests/images/landscape/10.png");
+                                        background-image: url("./../assests/images/landscape/10.png");
                                 }
                                 
                                 @include resp(450) {
                                         &:nth-child(1) {
-                                                background-image: url("./../../assests/images/portrait/1.png") !important;
+                                                background-image: url("./../assests/images/portrait/1.png") !important;
                                         }
                                         &:nth-child(2) {
-                                                background-image: url("./../../assests/images/portrait/2.png") !important;
+                                                background-image: url("./../assests/images/portrait/2.png") !important;
                                         }
                                         &:nth-child(3) {
-                                                background-image: url("./../../assests/images/portrait/3.png") !important;
+                                                background-image: url("./../assests/images/portrait/3.png") !important;
                                         }
                                         &:nth-child(4) {
-                                                background-image: url("./../../assests/images/portrait/4.png") !important;
+                                                background-image: url("./../assests/images/portrait/4.png") !important;
                                         }
                                         &:nth-child(5) {
-                                                background-image: url("./../../assests/images/portrait/5.png") !important;
+                                                background-image: url("./../assests/images/portrait/5.png") !important;
                                         }
                                         &:nth-child(6) {
-                                                background-image: url("./../../assests/images/portrait/6.png") !important;
+                                                background-image: url("./../assests/images/portrait/6.png") !important;
                                         }
                                         &:nth-child(7) {
-                                                background-image: url("./../../assests/images/portrait/7.png") !important;
+                                                background-image: url("./../assests/images/portrait/7.png") !important;
                                         }
                                         &:nth-child(8) {
-                                                background-image: url("./../../assests/images/portrait/8.png") !important;
+                                                background-image: url("./../assests/images/portrait/8.png") !important;
                                         }
                                         &:nth-child(9) {
-                                                background-image: url("./../../assests/images/portrait/9.png") !important;
+                                                background-image: url("./../assests/images/portrait/9.png") !important;
                                         }
                                         &:nth-child(10) {
-                                                background-image: url("./../../assests/images/portrait/10.png") !important;
+                                                background-image: url("./../assests/images/portrait/10.png") !important;
                                         }
                                 }
                         }

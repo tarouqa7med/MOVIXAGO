@@ -350,59 +350,59 @@ header .carousel .carousel-inner .carousel-item:nth-child(2) {
   background-image: url("./../../assests/images/landscape/2.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(3) {
-  background-image: url("./../../assests/images/landscape/3.png");
+  background-image: url("./../assests/images/landscape/3.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(4) {
-  background-image: url("./../../assests/images/landscape/4.png");
+  background-image: url("./../assests/images/landscape/4.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(5) {
-  background-image: url("./../../assests/images/landscape/5.png");
+  background-image: url("./../assests/images/landscape/5.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(6) {
-  background-image: url("./../../assests/images/landscape/6.png");
+  background-image: url("./../assests/images/landscape/6.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(7) {
-  background-image: url("./../../assests/images/landscape/7.png");
+  background-image: url("./../assests/images/landscape/7.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(8) {
-  background-image: url("./../../assests/images/landscape/8.png");
+  background-image: url("./../assests/images/landscape/8.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(9) {
-  background-image: url("./../../assests/images/landscape/9.png");
+  background-image: url("./../assests/images/landscape/9.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(10) {
-  background-image: url("./../../assests/images/landscape/10.png");
+  background-image: url("./../assests/images/landscape/10.png");
 }
 @media screen and (max-width: 575.98px) {
   header .carousel .carousel-inner .carousel-item:nth-child(1) {
-    background-image: url("./../../assests/images/portrait/1.png") !important;
+    background-image: url("./../assests/images/portrait/1.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(2) {
-    background-image: url("./../../assests/images/portrait/2.png") !important;
+    background-image: url("./../assests/images/portrait/2.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(3) {
-    background-image: url("./../../assests/images/portrait/3.png") !important;
+    background-image: url("./../assests/images/portrait/3.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(4) {
-    background-image: url("./../../assests/images/portrait/4.png") !important;
+    background-image: url("./../assests/images/portrait/4.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(5) {
-    background-image: url("./../../assests/images/portrait/5.png") !important;
+    background-image: url("./../assests/images/portrait/5.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(6) {
-    background-image: url("./../../assests/images/portrait/6.png") !important;
+    background-image: url("./../assests/images/portrait/6.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(7) {
-    background-image: url("./../../assests/images/portrait/7.png") !important;
+    background-image: url("./../assests/images/portrait/7.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(8) {
-    background-image: url("./../../assests/images/portrait/8.png") !important;
+    background-image: url("./../assests/images/portrait/8.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(9) {
-    background-image: url("./../../assests/images/portrait/9.png") !important;
+    background-image: url("./../assests/images/portrait/9.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(10) {
-    background-image: url("./../../assests/images/portrait/10.png") !important;
+    background-image: url("./../assests/images/portrait/10.png") !important;
   }
 }
 header .carousel img {
