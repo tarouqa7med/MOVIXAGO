@@ -7,6 +7,10 @@ body {
   overflow-x: hidden !important;
 }
 
+.UbuntuFont {
+  font-family: "Ubuntu", sans-serif;
+}
+
 body::-webkit-scrollbar {
   width: 10px;
   background-color: rgb(0, 0, 104);
@@ -738,7 +742,32 @@ header .carousel img {
 .splideModal .container .bigRow .image .item {
   width: 90%;
   max-width: 400px;
+}
+.splideModal .container .bigRow .image .item img {
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+@media screen and (max-width: 575.98px) {
+  .splideModal .container .bigRow .col-lg-8 .item .head h6 {
+    font-size: 14px;
+  }
+}
+@media screen and (max-width: 370.98px) {
+  .splideModal .container .bigRow .col-lg-8 .item .head h6 {
+    font-size: 10px;
+  }
+}
+.splideModal .container .bigRow .col-lg-8 .item .head h1 {
+  font-size: 50px;
+}
+@media screen and (max-width: 575.98px) {
+  .splideModal .container .bigRow .col-lg-8 .item .head h1 {
+    font-size: 40px;
+  }
+}
+@media screen and (max-width: 370.98px) {
+  .splideModal .container .bigRow .col-lg-8 .item .head h1 {
+    font-size: 30px;
+  }
 }
 .splideModal .container .bigRow .col-lg-8 .item .head p {
   color: rgba(255, 255, 255, 0.7333333333);
@@ -749,11 +778,16 @@ header .carousel img {
 .splideModal .container .bigRow .col-lg-8 .item .row.row1 .col-lg-6 .item {
   border: 1px solid rgba(255, 255, 255, 0.1882352941);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
+  background-color: rgba(255, 255, 255, 0.0352941176);
+  transition-duration: 200ms;
 }
 .splideModal .container .bigRow .col-lg-8 .item .row.row1 .col-lg-6 .item div {
   color: #74d6ad;
   font-size: 12px;
+}
+.splideModal .container .bigRow .col-lg-8 .item .row.row1 .col-lg-6 .item:hover {
+  background-color: rgba(255, 255, 255, 0.1254901961);
+  transition-duration: 200ms;
 }
 .splideModal .container .bigRow .col-lg-8 .item .row.row2 .col-12 {
   padding: 0 6px;
@@ -762,11 +796,15 @@ header .carousel img {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.1882352941);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.035);
+  background-color: rgba(255, 255, 255, 0.0352941176);
 }
 .splideModal .container .bigRow .col-lg-8 .item .row.row2 .col-12 .item div {
   color: #74d6ad;
   font-size: 12px;
+}
+.splideModal .container .bigRow .col-lg-8 .item .row.row2 .col-12 .item:hover {
+  background-color: rgba(255, 255, 255, 0.1254901961);
+  transition-duration: 200ms;
 }
 
 /*# sourceMappingURL=main.css.map */
