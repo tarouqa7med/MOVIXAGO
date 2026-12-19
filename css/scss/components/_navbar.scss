@@ -8,20 +8,25 @@ nav {
         
         &::before {
                 content: "";
-                @include pos($ps: absolute, $t: 50%, $l: 50%, $w: 100%, $h: 100%, $bg: rgba(255, 0, 0, 0.459));
+                @include pos($ps: absolute, $t: 50%, $l: 50%, $w: 100%, $h: 100%, $bg: rgba(7, 20, 38, 0.82));
                 transform: translate(-50%, -50%);
                 backdrop-filter: blur(20px);
+                outline: 1px solid rgba(255, 255, 255, 0.482);
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.441) inset;
                 border-radius: 50px;
                 z-index: -1;
         }
-
+        
         @include resp(850) {
                 .navbar-collapse {
-                        @include pos($ps: absolute, $t: 90px, $l: 50%, $w: 90%, $bg: rgba(255, 0, 0, 0.459));
+                        @include pos($ps: absolute, $t: 90px, $l: 50%, $w: 90%, $bg: rgba(7, 20, 38, 0.82));
                         transform: translateX(-50%);
+                        box-shadow: 0 0 10px white inset;
                         max-width: 700px !important;
                         backdrop-filter: blur(20px);
                         border-radius: 35px;
                 }
         }
+
+
 }

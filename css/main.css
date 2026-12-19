@@ -308,9 +308,11 @@ nav::before {
   left: 50%;
   width: 100%;
   height: 100%;
-  background: rgba(255, 0, 0, 0.459);
+  background: rgba(7, 20, 38, 0.82);
   transform: translate(-50%, -50%);
   backdrop-filter: blur(20px);
+  outline: 1px solid rgba(255, 255, 255, 0.482);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.441) inset;
   border-radius: 50px;
   z-index: -1;
 }
@@ -320,8 +322,9 @@ nav::before {
     top: 90px;
     left: 50%;
     width: 90%;
-    background: rgba(255, 0, 0, 0.459);
+    background: rgba(7, 20, 38, 0.82);
     transform: translateX(-50%);
+    box-shadow: 0 0 10px white inset;
     max-width: 700px !important;
     backdrop-filter: blur(20px);
     border-radius: 35px;
@@ -340,15 +343,18 @@ header .carousel .carousel-indicators {
   display: flex;
   justify-content: center;
   align-items: center;
+  min-width: 100%;
+  margin: auto;
+  background-color: rgba(0, 0, 0, 0.5);
 }
 header .carousel .carousel-indicators button {
-  width: 45px;
-  height: 8px;
-  border-radius: 50px;
-  background-color: #74d6ad;
+  width: 15px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: white;
 }
 header .carousel .carousel-indicators button.active {
-  height: 25px;
+  height: 15px;
 }
 header .carousel .carousel-inner .carousel-item {
   background-position: center center;
@@ -357,69 +363,92 @@ header .carousel .carousel-inner .carousel-item {
   background-clip: border-box;
 }
 header .carousel .carousel-inner .carousel-item:nth-child(1) {
-  background-image: url("./../assests/images/landscape/1.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/1.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(2) {
-  background-image: url("./../assests/images/landscape/2.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/2.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(3) {
-  background-image: url("./../assests/images/landscape/3.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/3.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(4) {
-  background-image: url("./../assests/images/landscape/4.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/4.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(5) {
-  background-image: url("./../assests/images/landscape/5.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/5.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(6) {
-  background-image: url("./../assests/images/landscape/6.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/6.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(7) {
-  background-image: url("./../assests/images/landscape/7.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/7.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(8) {
-  background-image: url("./../assests/images/landscape/8.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/8.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(9) {
-  background-image: url("./../assests/images/landscape/9.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/9.png");
 }
 header .carousel .carousel-inner .carousel-item:nth-child(10) {
-  background-image: url("./../assests/images/landscape/10.png");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/10.png");
 }
 @media screen and (max-width: 575.98px) {
   header .carousel .carousel-inner .carousel-item:nth-child(1) {
-    background-image: url("./../assests/images/portrait/1.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/1.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(2) {
-    background-image: url("./../assests/images/portrait/2.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/2.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(3) {
-    background-image: url("./../assests/images/portrait/3.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/3.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(4) {
-    background-image: url("./../assests/images/portrait/4.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/4.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(5) {
-    background-image: url("./../assests/images/portrait/5.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/5.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(6) {
-    background-image: url("./../assests/images/portrait/6.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/6.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(7) {
-    background-image: url("./../assests/images/portrait/7.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/7.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(8) {
-    background-image: url("./../assests/images/portrait/8.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/8.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(9) {
-    background-image: url("./../assests/images/portrait/9.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/9.png") !important;
   }
   header .carousel .carousel-inner .carousel-item:nth-child(10) {
-    background-image: url("./../assests/images/portrait/10.png") !important;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/10.png") !important;
   }
 }
-header .carousel img {
-  filter: brightness(0.5);
+header .carousel .carousel-inner .carousel-item .carousel-caption h5 {
+  transform: translateY(30px) rotate(90deg);
+  opacity: 0;
+  transition-duration: 500ms;
+  transition-delay: 250ms;
+  font-size: 35px;
+}
+header .carousel .carousel-inner .carousel-item .carousel-caption p {
+  transform: translateY(30px) rotate(-90deg);
+  transition-duration: 500ms;
+  opacity: 0;
+  font-size: 30px;
+  color: #74d6ad;
+  font-weight: bolder;
+}
+header .carousel .carousel-inner .carousel-item.active .carousel-caption h5 {
+  transform: translateY(0px) scale(1.25);
+  opacity: 1;
+  transition-duration: 500ms;
+  transition-delay: 250ms;
+}
+header .carousel .carousel-inner .carousel-item.active .carousel-caption p {
+  transform: translateY(0px);
+  transition-duration: 500ms;
+  opacity: 1;
 }
 
 .about {

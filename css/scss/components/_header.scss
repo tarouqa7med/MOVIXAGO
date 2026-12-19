@@ -13,14 +13,17 @@ header {
                         display: flex;
                         justify-content: center;
                         align-items: center;
+                        min-width: 100%;
+                        margin: auto;
+                        background-color: rgba(0, 0, 0, 0.5);
                         button {
-                                width: 45px;
-                                height: 8px;
-                                border-radius: 50px;
-                                background-color: $myGreen;
+                                width: 15px;
+                                height: 10px;
+                                border-radius: 50%;
+                                background-color: white;
 
                                 &.active {
-                                        height: 25px;
+                                        height: 15px;
                                 }
                         }
                 }
@@ -33,73 +36,103 @@ header {
                                 background-clip: border-box;
 
                                 &:nth-child(1) {
-                                        background-image: url("./../assests/images/landscape/1.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/1.png");
                                 }
                                 &:nth-child(2) {
-                                        background-image: url("./../assests/images/landscape/2.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/2.png");
                                 }
                                 &:nth-child(3) {
-                                        background-image: url("./../assests/images/landscape/3.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/3.png");
                                 }
                                 &:nth-child(4) {
-                                        background-image: url("./../assests/images/landscape/4.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/4.png");
                                 }
                                 &:nth-child(5) {
-                                        background-image: url("./../assests/images/landscape/5.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/5.png");
                                 }
                                 &:nth-child(6) {
-                                        background-image: url("./../assests/images/landscape/6.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/6.png");
                                 }
                                 &:nth-child(7) {
-                                        background-image: url("./../assests/images/landscape/7.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/7.png");
                                 }
                                 &:nth-child(8) {
-                                        background-image: url("./../assests/images/landscape/8.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/8.png");
                                 }
                                 &:nth-child(9) {
-                                        background-image: url("./../assests/images/landscape/9.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/9.png");
                                 }
                                 &:nth-child(10) {
-                                        background-image: url("./../assests/images/landscape/10.png");
+                                        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/landscape/10.png");
                                 }
-                                
+
                                 @include resp(450) {
                                         &:nth-child(1) {
-                                                background-image: url("./../assests/images/portrait/1.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/1.png") !important;
                                         }
                                         &:nth-child(2) {
-                                                background-image: url("./../assests/images/portrait/2.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/2.png") !important;
                                         }
                                         &:nth-child(3) {
-                                                background-image: url("./../assests/images/portrait/3.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/3.png") !important;
                                         }
                                         &:nth-child(4) {
-                                                background-image: url("./../assests/images/portrait/4.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/4.png") !important;
                                         }
                                         &:nth-child(5) {
-                                                background-image: url("./../assests/images/portrait/5.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/5.png") !important;
                                         }
                                         &:nth-child(6) {
-                                                background-image: url("./../assests/images/portrait/6.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/6.png") !important;
                                         }
                                         &:nth-child(7) {
-                                                background-image: url("./../assests/images/portrait/7.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/7.png") !important;
                                         }
                                         &:nth-child(8) {
-                                                background-image: url("./../assests/images/portrait/8.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/8.png") !important;
                                         }
                                         &:nth-child(9) {
-                                                background-image: url("./../assests/images/portrait/9.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/9.png") !important;
                                         }
                                         &:nth-child(10) {
-                                                background-image: url("./../assests/images/portrait/10.png") !important;
+                                                background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./../assests/images/portrait/10.png") !important;
+                                        }
+                                }
+
+                                .carousel-caption {
+                                        h5 {
+                                                transform: translateY(30px) rotate(90deg);
+                                                opacity: 0;
+                                                transition-duration: 500ms;
+                                                transition-delay: 250ms;
+                                                font-size: 35px;
+                                        }
+                                        p {
+                                                transform: translateY(30px) rotate(-90deg);
+                                                transition-duration: 500ms;
+                                                opacity: 0;
+                                                font-size: 30px;
+                                                color: $myGreen;
+                                                font-weight: bolder;
+                                        }
+                                }
+                                
+                                &.active {
+                                        .carousel-caption {
+                                                h5 {
+                                                        transform: translateY(0px) scale(1.25);
+                                                        opacity: 1;
+                                                        transition-duration: 500ms;
+                                                        transition-delay: 250ms;
+                                                }
+                                                p {
+                                                        transform: translateY(0px);
+                                                        transition-duration: 500ms;
+                                                        opacity: 1;
+                                                }
                                         }
                                 }
                         }
-                }
-
-                img {
-                        filter: brightness(0.5);
                 }
         }
 }
