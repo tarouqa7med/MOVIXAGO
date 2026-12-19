@@ -10,11 +10,18 @@ header {
                 left: 0;
 
                 .carousel-indicators {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
                         button {
-                                width: 20px;
-                                height: 20px;
-                                border-radius: 50% 30%;
-                                background-color: red;
+                                width: 45px;
+                                height: 8px;
+                                border-radius: 50px;
+                                background-color: $myGreen;
+
+                                &.active {
+                                        height: 25px;
+                                }
                         }
                 }
 

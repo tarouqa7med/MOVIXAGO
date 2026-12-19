@@ -336,11 +336,19 @@ header .carousel {
   top: 0;
   left: 0;
 }
+header .carousel .carousel-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 header .carousel .carousel-indicators button {
-  width: 20px;
-  height: 20px;
-  border-radius: 50% 30%;
-  background-color: red;
+  width: 45px;
+  height: 8px;
+  border-radius: 50px;
+  background-color: #74d6ad;
+}
+header .carousel .carousel-indicators button.active {
+  height: 25px;
 }
 header .carousel .carousel-inner .carousel-item {
   background-position: center center;
@@ -565,6 +573,83 @@ header .carousel img {
   background-color: rgba(255, 255, 255, 0.1254901961);
   filter: blur(100px);
   border-radius: 50%;
+}
+.splideSection .splide .head h5 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #74d6ad;
+}
+@media screen and (max-width: 991.98px) {
+  .splideSection .splide .head h5 {
+    font-size: 12px;
+  }
+}
+@media screen and (max-width: 575.98px) {
+  .splideSection .splide .head h5 {
+    font-size: 10px;
+  }
+}
+.splideSection .splide .head h1 {
+  font-size: 85px;
+  letter-spacing: -5px;
+}
+.splideSection .splide .head h1 span {
+  color: #74d6ad;
+}
+@media screen and (min-width: 1300px) {
+  .splideSection .splide .head h1 {
+    font-size: 100px;
+  }
+}
+@media screen and (max-width: 1299.98px) {
+  .splideSection .splide .head h1 {
+    font-size: 90px;
+  }
+}
+@media screen and (max-width: 1179.98px) {
+  .splideSection .splide .head h1 {
+    font-size: 80px;
+  }
+}
+@media screen and (max-width: 991.98px) {
+  .splideSection .splide .head h1 {
+    font-size: 65px;
+    max-width: 750px;
+    margin: auto;
+  }
+}
+@media screen and (max-width: 767.98px) {
+  .splideSection .splide .head h1 {
+    font-size: 50px;
+    max-width: 600px;
+  }
+}
+@media screen and (max-width: 575.98px) {
+  .splideSection .splide .head h1 {
+    font-size: 45px;
+    max-width: 450px;
+  }
+}
+@media screen and (max-width: 370.98px) {
+  .splideSection .splide .head h1 {
+    font-size: 35px;
+    max-width: 350px;
+  }
+}
+.splideSection .splide .head h6 {
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.7490196078);
+  font-size: 16px;
+}
+@media screen and (max-width: 991.98px) {
+  .splideSection .splide .head h6 {
+    font-size: 12px;
+  }
+}
+@media screen and (max-width: 575.98px) {
+  .splideSection .splide .head h6 {
+    font-size: 10px;
+  }
 }
 .splideSection .splide .splide__track {
   cursor: grab;

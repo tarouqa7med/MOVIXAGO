@@ -1,4 +1,6 @@
 
+@use "./../abstracts/main" as *;
+
 .about {
         position: relative;
         background: #071426;
@@ -36,7 +38,7 @@
                         max-width: 750px;
 
                         h4 {
-                                color: #74d6ad;
+                                color: $myGreen;
                                 font-size: 0.78rem;
                                 font-weight: 700;
                                 letter-spacing: 0.12em;
@@ -63,10 +65,10 @@
 
                                 p {
                                         font-weight: bolder;
-                                color: #74d6ad;
-                                font-size: clamp(1.45rem, 3vw, 2.15rem);
-                                line-height: 1.1;
-                                margin-bottom: 10px;
+                                        color: $myGreen;
+                                        font-size: clamp(1.45rem, 3vw, 2.15rem);
+                                        line-height: 1.1;
+                                        margin-bottom: 10px;
                                 }
                                 span {
                                         color: #d9e2ef;
